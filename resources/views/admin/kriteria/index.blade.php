@@ -1,3 +1,4 @@
+{{-- Halaman daftar kriteria penilaian beserta total bobotnya --}}
 @extends('layouts.app')
 
 @section('title', 'Data Kriteria - SPK E-Wallet SAW')
@@ -47,6 +48,7 @@
                     </tr>
                 @endforelse
             </tbody>
+            {{-- Footer tabel: menampilkan total keseluruhan bobot semua kriteria --}}
             <tfoot>
                 <tr>
                     <th colspan="4" class="text-end">Total Bobot</th>
@@ -57,6 +59,7 @@
     </div>
 </div>
 
+{{-- Peringatan jika total bobot belum 100% (perhitungan SAW tidak bisa dijalankan) --}}
 @if (round($totalBobot, 2) != 100)
     <div class="alert alert-warning">
         Total bobot saat ini {{ number_format($totalBobot, 2) }}%. Total bobot harus 100% agar perhitungan SAW dapat dijalankan.

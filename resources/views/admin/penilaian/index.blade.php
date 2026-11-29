@@ -1,3 +1,4 @@
+{{-- Halaman daftar responden (mahasiswa) dan status pengisian kuesioner mereka --}}
 @extends('layouts.app')
 
 @section('title', 'Data Penilaian - SPK E-Wallet SAW')
@@ -31,6 +32,7 @@
                         <td>{{ $r->program_studi }}</td>
                         <td>{{ $r->fakultas }}</td>
                         <td>
+                            {{-- Tampilkan tanggal isi jika sudah mengisi, atau "Belum Mengisi" --}}
                             @if ($r->tgl_isi !== null)
                                 Sudah Mengisi ({{ $r->tgl_isi }})
                             @else
@@ -38,7 +40,10 @@
                             @endif
                         </td>
                         <td>
+                            {{-- Tombol Lihat/Ubah selalu muncul --}}
                             <a href="{{ url('/admin/penilaian/' . $r->id_responden) }}" class="btn btn-primary btn-sm">Lihat / Ubah</a>
+
+                            {{-- Tombol Hapus hanya muncul jika responden sudah mengisi kuesioner --}}
                             @if ($r->tgl_isi !== null)
                                 <form action="{{ url('/admin/penilaian/' . $r->id_responden) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus semua penilaian responden ini?')">
                                     @csrf

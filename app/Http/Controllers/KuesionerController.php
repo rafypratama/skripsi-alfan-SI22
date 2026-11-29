@@ -11,8 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class KuesionerController extends Controller
 {
+    // Menampilkan halaman kuesioner untuk mahasiswa yang sedang login
     public function index()
     {
+        // Ambil data responden milik user yang login
         $responden = Auth::user()->responden;
         $alternatif = Alternatif::orderBy('kode_alternatif')->get();
         $kriteria = Kriteria::orderBy('kode_kriteria')->get();
@@ -20,10 +22,12 @@ class KuesionerController extends Controller
         return view('kuesioner.index', compact('responden', 'alternatif', 'kriteria'));
     }
 
+    // Menyimpan jawaban kuesioner mahasiswa (hanya boleh mengisi satu kali)
     public function store(Request $request)
     {
         $responden = Auth::user()->responden;
 
+        // Cek apakah mahasiswa sudah pernah mengisi kuesioner (tgl_isi tidak null)
         if (!$responden || $responden->tgl_isi !== null) {
             return redirect('/kuesioner')->with('error', 'Anda sudah mengisi kuesioner.');
         }
@@ -31,6 +35,7 @@ class KuesionerController extends Controller
         $alternatif = Alternatif::orderBy('kode_alternatif')->get();
         $kriteria = Kriteria::orderBy('kode_kriteria')->get();
 
+        // Siapkan aturan validasi untuk setiap kombinasi alternatif x kriteria (nilai 1-5)
         $rules = [];
         $messages = [];
 
@@ -47,6 +52,7 @@ class KuesionerController extends Controller
 
         $request->validate($rules, $messages);
 
+        // Simpan seluruh nilai ke tabel penilaian dan catat waktu pengisian (tgl_isi)
         DB::transaction(function () use ($request, $responden, $alternatif, $kriteria) {
             foreach ($alternatif as $a) {
                 foreach ($kriteria as $k) {
@@ -60,6 +66,7 @@ class KuesionerController extends Controller
                 }
             }
 
+            // Tandai bahwa responden ini sudah mengisi kuesioner
             $responden->update([
                 'tgl_isi' => now(),
             ]);

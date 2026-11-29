@@ -1,3 +1,4 @@
+{{-- Halaman beranda admin: menampilkan ringkasan jumlah data dan menu cepat --}}
 @extends('layouts.app')
 
 @section('title', 'Beranda Admin - SPK E-Wallet SAW')
@@ -10,6 +11,7 @@
     </div>
 </div>
 
+{{-- Kartu statistik: menampilkan jumlah alternatif, kriteria, responden, dan total bobot --}}
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
         <div class="app-card p-3">
@@ -36,11 +38,13 @@
         <div class="app-card p-3">
             <small class="text-muted text-uppercase fw-semibold d-block">Total Bobot</small>
             <div class="fs-3 fw-bold my-1">{{ number_format($totalBobot, 0) }}%</div>
+            {{-- Tampilkan status apakah total bobot sudah 100% atau belum --}}
             <small class="text-muted">{{ round($totalBobot, 2) == 100 ? 'Sesuai (100%)' : 'Belum 100%' }}</small>
         </div>
     </div>
 </div>
 
+{{-- Menu cepat untuk navigasi ke fitur utama admin --}}
 <div class="app-card p-3">
     <h6 class="fw-bold mb-3 pb-2 border-bottom">Menu Cepat</h6>
     <div class="row g-2">

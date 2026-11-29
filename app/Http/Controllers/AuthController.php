@@ -11,13 +11,16 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    // Menampilkan halaman form login
     public function formLogin()
     {
         return view('auth.login');
     }
 
+    // Memproses login user (admin atau mahasiswa) berdasarkan username dan password
     public function login(Request $request)
     {
+        // Validasi input agar username dan password tidak kosong
         $request->validate([
             'username' => 'required',
             'password' => 'required',
@@ -26,9 +29,12 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        // Cek kecocokan username dan password di tabel users
         if (Auth::attempt(['username' => $request->username, 'password' => $request->password])) {
+            // Buat ulang session ID untuk keamanan setelah login
             $request->session()->regenerate();
 
+            // Arahkan halaman sesuai role user yang login
             if (Auth::user()->role === 'admin') {
                 return redirect('/admin');
             }
@@ -36,16 +42,20 @@ class AuthController extends Controller
             return redirect('/kuesioner');
         }
 
+        // Jika gagal login, kembalikan ke halaman login dengan pesan error
         return back()->withInput($request->only('username'))->with('error', 'Username atau password salah.');
     }
 
+    // Menampilkan halaman form pendaftaran (registrasi) mahasiswa
     public function formDaftar()
     {
         return view('auth.daftar');
     }
 
+    // Memproses pendaftaran mahasiswa baru (menyimpan ke tabel users dan responden)
     public function daftar(Request $request)
     {
+        // Validasi semua data pendaftaran mahasiswa
         $request->validate([
             'nama' => 'required|string|max:100',
             'npm' => 'required|string|max:20',
@@ -65,7 +75,9 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 
+        // Gunakan transaksi database agar data users dan responden tersimpan bersamaan
         DB::transaction(function () use ($request) {
+            // Simpan akun login ke tabel users dengan role mahasiswa
             $user = User::create([
                 'nama' => $request->nama,
                 'username' => $request->username,
@@ -73,6 +85,7 @@ class AuthController extends Controller
                 'role' => 'mahasiswa',
             ]);
 
+            // Simpan biodata mahasiswa ke tabel responden (tgl_isi masih null karena belum isi kuesioner)
             Responden::create([
                 'id_user' => $user->id_user,
                 'nama_responden' => $request->nama,
@@ -83,9 +96,11 @@ class AuthController extends Controller
             ]);
         });
 
+        // Setelah berhasil daftar, arahkan ke halaman login
         return redirect('/login')->with('success', 'Pendaftaran berhasil. Silakan login.');
     }
 
+    // Memproses logout dan menghapus sesi login user
     public function logout(Request $request)
     {
         Auth::logout();

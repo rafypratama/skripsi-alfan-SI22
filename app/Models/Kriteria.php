@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+// Model untuk tabel kriteria (menyimpan kriteria penilaian, atribut benefit/cost, dan bobot)
 class Kriteria extends Model
 {
     protected $table = 'kriteria';
@@ -17,6 +18,7 @@ class Kriteria extends Model
         'bobot',
     ];
 
+    // Relasi 1-ke-banyak ke tabel penilaian (untuk cek apakah kriteria sudah dipakai)
     public function penilaian()
     {
         return $this->hasMany(Penilaian::class, 'id_kriteria', 'id_kriteria');

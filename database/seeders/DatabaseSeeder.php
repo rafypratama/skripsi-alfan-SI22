@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
+    // Mengisi data awal database saat perintah php artisan db:seed atau migrate --seed dijalankan
     public function run(): void
     {
-        // Akun admin diambil dari .env
+        // 1. Buat akun admin awal dari konfigurasi file .env (ADMIN_USERNAME & ADMIN_PASSWORD)
         $adminUsername = env('ADMIN_USERNAME');
         $adminPassword = env('ADMIN_PASSWORD');
 
@@ -27,7 +28,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Data awal 4 alternatif e-wallet
+        // 2. Isi data awal 4 alternatif e-wallet
         $alternatif = [
             ['kode_alternatif' => 'A1', 'nama_alternatif' => 'DANA'],
             ['kode_alternatif' => 'A2', 'nama_alternatif' => 'OVO'],
@@ -42,7 +43,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Data awal 5 kriteria (bobot placeholder, total 100)
+        // 3. Isi data awal 5 kriteria beserta atribut (benefit/cost) dan bobot (total = 100)
         $kriteria = [
             ['kode_kriteria' => 'C1', 'nama_kriteria' => 'Kemudahan Penggunaan', 'atribut' => 'benefit', 'bobot' => 30],
             ['kode_kriteria' => 'C2', 'nama_kriteria' => 'Manfaat/Fitur', 'atribut' => 'benefit', 'bobot' => 25],

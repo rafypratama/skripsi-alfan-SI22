@@ -1,3 +1,4 @@
+{{-- Halaman form login untuk admin dan mahasiswa --}}
 @extends('layouts.app')
 
 @section('title', 'Login - SPK E-Wallet SAW')
@@ -8,8 +9,9 @@
         <h4 class="mb-1">Login</h4>
         <p class="text-muted small mb-4">Masuk menggunakan akun admin atau mahasiswa.</p>
 
+        {{-- Form login: mengirim username dan password ke AuthController@login --}}
         <form action="{{ url('/login') }}" method="POST">
-            @csrf
+            @csrf {{-- Token keamanan untuk mencegah serangan CSRF --}}
 
             <div class="mb-3">
                 <label for="username" class="form-label">Username</label>
@@ -25,6 +27,7 @@
         </form>
 
         <hr class="my-3">
+        {{-- Link ke halaman registrasi untuk mahasiswa yang belum punya akun --}}
         <p class="mb-0 small text-center">
             Mahasiswa belum punya akun? <a href="{{ url('/daftar') }}">Daftar di sini</a>
         </p>

@@ -1,3 +1,4 @@
+{{-- Halaman form untuk admin melihat dan mengubah nilai kuesioner satu responden --}}
 @extends('layouts.app')
 
 @section('title', 'Detail Penilaian - SPK E-Wallet SAW')
@@ -8,12 +9,14 @@
     NPM: {{ $responden->npm }} | Program Studi: {{ $responden->program_studi }} | Fakultas: {{ $responden->fakultas }}
 </p>
 
+{{-- Tampilkan peringatan jika responden belum pernah mengisi --}}
 @if ($responden->tgl_isi === null && empty($nilaiMap))
     <div class="alert alert-warning">
         Responden ini belum mengisi kuesioner.
     </div>
 @endif
 
+{{-- Form untuk mengubah nilai kuesioner responden, dikirim ke PenilaianController@update --}}
 <form action="{{ url('/admin/penilaian/' . $responden->id_responden) }}" method="POST">
     @csrf
     @method('PUT')
@@ -23,6 +26,7 @@
             <tr>
                 <th>Alternatif</th>
                 @foreach ($kriteria as $k)
+                    {{-- Kolom per kriteria, tampilkan kode, nama, dan atributnya --}}
                     <th>{{ $k->kode_kriteria }} - {{ $k->nama_kriteria }} ({{ $k->atribut }})</th>
                 @endforeach
             </tr>
@@ -33,6 +37,7 @@
                     <td><strong>{{ $a->kode_alternatif }}</strong> - {{ $a->nama_alternatif }}</td>
                     @foreach ($kriteria as $k)
                         @php
+                            {{-- Ambil nilai yang sudah ada dari nilaiMap, atau pakai old() jika form dikembalikan karena error --}}
                             $val = old("nilai.{$a->id_alternatif}.{$k->id_kriteria}", $nilaiMap[$a->id_alternatif][$k->id_kriteria] ?? '');
                         @endphp
                         <td>

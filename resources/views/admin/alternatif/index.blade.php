@@ -1,3 +1,4 @@
+{{-- Halaman daftar alternatif e-wallet yang tersimpan di database --}}
 @extends('layouts.app')
 
 @section('title', 'Data Alternatif - SPK E-Wallet SAW')
@@ -8,6 +9,7 @@
         <h4 class="mb-0">Data Alternatif</h4>
         <small class="text-muted">Daftar e-wallet yang dievaluasi</small>
     </div>
+    {{-- Tombol menuju form tambah alternatif baru --}}
     <a href="{{ url('/admin/alternatif/create') }}" class="btn btn-primary btn-sm">Tambah Alternatif</a>
 </div>
 
@@ -29,10 +31,13 @@
                         <td>{{ $item->kode_alternatif }}</td>
                         <td>{{ $item->nama_alternatif }}</td>
                         <td>
+                            {{-- Tombol ubah: menuju form edit alternatif --}}
                             <a href="{{ url('/admin/alternatif/' . $item->id_alternatif . '/edit') }}" class="btn btn-primary btn-sm">Ubah</a>
+
+                            {{-- Tombol hapus: mengirim request DELETE ke AlternatifController@destroy --}}
                             <form action="{{ url('/admin/alternatif/' . $item->id_alternatif) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus alternatif ini?')">
                                 @csrf
-                                @method('DELETE')
+                                @method('DELETE') {{-- Method spoofing karena HTML form hanya mendukung GET dan POST --}}
                                 <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                             </form>
                         </td>

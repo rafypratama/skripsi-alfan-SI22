@@ -1,3 +1,4 @@
+{{-- Halaman form untuk mengubah data kriteria dan bobotnya --}}
 @extends('layouts.app')
 
 @section('title', 'Ubah Kriteria - SPK E-Wallet SAW')
@@ -5,12 +6,14 @@
 @section('content')
 <h4 class="mb-3">Ubah Kriteria</h4>
 
+{{-- Form mengirim perubahan ke KriteriaController@update menggunakan method PUT --}}
 <form action="{{ url('/admin/kriteria/' . $kriteria->id_kriteria) }}" method="POST" style="max-width: 500px;">
     @csrf
     @method('PUT')
 
     <div class="mb-3">
         <label for="kode_kriteria" class="form-label">Kode Kriteria</label>
+        {{-- old() mengisi ulang nilai jika validasi gagal, fallback ke data dari database --}}
         <input type="text" name="kode_kriteria" id="kode_kriteria" class="form-control" value="{{ old('kode_kriteria', $kriteria->kode_kriteria) }}" maxlength="5" required>
     </div>
 

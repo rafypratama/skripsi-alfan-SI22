@@ -1,3 +1,5 @@
+{{-- Halaman registrasi mahasiswa baru --}}
+{{-- Setelah daftar, sistem menyimpan data ke tabel users dan tabel responden secara bersamaan --}}
 @extends('layouts.app')
 
 @section('title', 'Daftar Mahasiswa - SPK E-Wallet SAW')
@@ -8,9 +10,11 @@
         <h4 class="mb-1">Registrasi Mahasiswa</h4>
         <p class="text-muted small mb-4">Lengkapi data diri untuk mengisi kuesioner.</p>
 
+        {{-- Form pendaftaran: mengirim data ke AuthController@daftar --}}
         <form action="{{ url('/daftar') }}" method="POST">
             @csrf
 
+            {{-- Data identitas mahasiswa yang akan disimpan ke tabel responden --}}
             <div class="mb-3">
                 <label for="nama" class="form-label">Nama Lengkap</label>
                 <input type="text" name="nama" id="nama" class="form-control" value="{{ old('nama') }}" required>
@@ -31,6 +35,7 @@
                 <input type="text" name="fakultas" id="fakultas" class="form-control" value="{{ old('fakultas') }}" required>
             </div>
 
+            {{-- Data akun login yang akan disimpan ke tabel users --}}
             <div class="mb-3">
                 <label for="username" class="form-label">Username</label>
                 <input type="text" name="username" id="username" class="form-control" value="{{ old('username') }}" required>
@@ -41,6 +46,7 @@
                 <input type="password" name="password" id="password" class="form-control" required>
             </div>
 
+            {{-- Konfirmasi password harus sama dengan password di atas --}}
             <div class="mb-3">
                 <label for="password_confirmation" class="form-label">Konfirmasi Password</label>
                 <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" required>
