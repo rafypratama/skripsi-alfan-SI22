@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low-Fidelity Wireframe - SPK E-Wallet (SAW)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Monospace / Clean Sans for Sketch Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f5f7;
+            color: #111827;
+        }
+        .font-mono-sketch {
+            font-family: 'Courier Prime', monospace;
+        }
+        /* Custom Low-Fidelity Blueprint Styles */
+        .lofi-box {
+            background-color: #ffffff;
+            border: 2px solid #111827;
+            box-shadow: 3px 3px 0px #111827;
+        }
+        .lofi-box-dashed {
+            background-color: #ffffff;
+            border: 2px dashed #4b5563;
+        }
+        .lofi-btn {
+            background-color: #ffffff;
+            border: 2px solid #111827;
+            color: #111827;
+            font-weight: 600;
+            box-shadow: 2px 2px 0px #111827;
+            transition: all 0.1s ease;
+        }
+        .lofi-btn:hover {
+            background-color: #e5e7eb;
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px #111827;
+        }
+        .lofi-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px #111827;
+        }
+        .lofi-btn-active {
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            box-shadow: 2px 2px 0px #6b7280;
+        }
+        .lofi-input {
+            background-color: #ffffff;
+            border: 2px solid #111827;
+            border-radius: 0px;
+            color: #111827;
+        }
+        .lofi-input:focus {
+            outline: none;
+            background-color: #f9fafb;
+            border-color: #000000;
+        }
+        .lofi-badge {
+            border: 1px solid #111827;
+            background-color: #e5e7eb;
+            color: #111827;
+            font-weight: bold;
+        }
+        .placeholder-image {
+            background: repeating-linear-gradient(
+                45deg,
+                #f3f4f6,
+                #f3f4f6 10px,
+                #e5e7eb 10px,
+                #e5e7eb 20px
+            );
+            border: 2px dashed #6b7280;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; color: black; }
+            .lofi-box { box-shadow: none; border-color: black; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-2 sm:p-4">
+
+    <!-- TOP HEADER / BANNER WIREFRAME -->
+    <header class="lofi-box p-4 mb-4 no-print flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 border-2 border-black flex items-center justify-center font-bold text-lg bg-gray-100">
+                [SPK]
+            </div>
+            <div>
+                <h1 class="font-bold text-base sm:text-lg uppercase tracking-wider font-mono-sketch flex items-center gap-2">
+                    WIREFRAME: SPK E-WALLET (SAW)
+                    <span class="text-xs px-2 py-0.5 border border-black bg-gray-200 font-normal font-sans">LOW-FIDELITY</span>
+                </h1>
+                <p class="text-xs text-gray-600 font-mono-sketch">Sketsa Kerangka Sistem Pendukung Keputusan Metode SAW</p>
+            </div>
+        </div>
+
+        <!-- User Role Indicator & Switcher -->
+        <div class="flex items-center space-x-3 text-xs w-full sm:w-auto justify-between sm:justify-end">
+            <div id="logged-user-info" class="hidden flex-items-center space-x-2 border-2 border-dashed border-gray-600 px-3 py-1 bg-gray-100">
+                <span class="font-bold font-mono-sketch">STATUS: LOGIN</span>
+                <span>|</span>
+                <span id="current-user-name" class="font-semibold">Admin</span>
+                <span id="current-user-role" class="lofi-badge px-1.5 py-0.2 text-[10px] uppercase">ADMIN</span>
+            </div>
+
+            <button id="logout-btn" onclick="logout()" class="hidden lofi-btn px-3 py-1 text-xs">
+                [ Logout ]
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER WIREFRAME -->
+    <div class="flex-1 flex flex-col md:flex-row gap-4">
+
+        <!-- SIDEBAR NAVIGATION WIREFRAME -->
+        <aside id="app-sidebar" class="hidden md:w-64 flex-shrink-0 lofi-box p-4 flex-col justify-between no-print space-y-6">
+            <div class="space-y-4">
+                <!-- Sidebar Header -->
+                <div class="pb-3 border-b-2 border-black">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block font-mono-sketch">[ NAVIGASI UTAMA ]</span>
+                    <h2 id="sidebar-role-title" class="text-sm font-bold uppercase font-mono-sketch mt-1">
+                        &gt; PANEL ADMIN
+                    </h2>
+                </div>
+
+                <!-- ADMIN NAV GROUP -->
+                <nav id="nav-admin-group" class="space-y-2">
+                    <button onclick="switchTab('admin-dashboard')" id="tab-btn-admin-dashboard" class="w-full text-left px-3 py-2 text-xs lofi-btn lofi-btn-active font-mono-sketch">
+                        [1] Dashboard Admin
+                    </button>
+                    <button onclick="switchTab('manage-alternatif')" id="tab-btn-manage-alternatif" class="w-full text-left px-3 py-2 text-xs lofi-btn font-mono-sketch">
+                        [2] Kelola Alternatif (A)
+                    </button>
+                    <button onclick="switchTab('manage-kriteria')" id="tab-btn-manage-kriteria" class="w-full text-left px-3 py-2 text-xs lofi-btn font-mono-sketch">
+                        [3] Kriteria & Bobot (C)
+                    </button>
+                    <button onclick="switchTab('manage-penilaian')" id="tab-btn-manage-penilaian" class="w-full text-left px-3 py-2 text-xs lofi-btn font-mono-sketch">
+                        [4] Data Penilaian Responden
+                    </button>
+                    <button onclick="switchTab('hitung-saw')" id="tab-btn-hitung-saw" class="w-full text-left px-3 py-2 text-xs lofi-btn font-mono-sketch">
+                        [5] Hitung & Hasil SAW
+                    </button>
+                </nav>
+
+                <!-- MAHASISWA NAV GROUP -->
+                <nav id="nav-mahasiswa-group" class="hidden space-y-2">
+                    <button onclick="switchTab('kuesioner-mahasiswa')" id="tab-btn-kuesioner-mahasiswa" class="w-full text-left px-3 py-2 text-xs lofi-btn lofi-btn-active font-mono-sketch">
+                        [1] Isi Kuesioner Responden
+                    </button>
+                    <button onclick="switchTab('hitung-saw')" id="tab-btn-hasil-mahasiswa" class="w-full text-left px-3 py-2 text-xs lofi-btn font-mono-sketch">
+                        [2] Lihat Hasil Perankingan
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Wireframe Notes Footnote -->
+            <div class="pt-4 border-t-2 border-dashed border-gray-400 text-[11px] text-gray-600 font-mono-sketch">
+                <p class="font-bold">[ SKETSA WIREFRAME ]</p>
+                <p class="mt-1 leading-tight">Layout low-fidelity monokrom untuk pengujian alur sistem SPK SAW.</p>
+            </div>
+        </aside>
+
+        <!-- CONTENT DISPLAY AREA -->
+        <main class="flex-1 min-w-0">
+
+            <!-- SCREEN 1: LOGIN (AUTHENTICATION) -->
+            <section id="page-login" class="block max-w-md mx-auto my-6">
+                <div class="lofi-box p-6 space-y-6 relative">
+                    <div class="absolute -top-3 left-4 bg-black text-white text-[10px] font-mono-sketch font-bold px-2 py-0.5">
+                        SCREEN_01: AUTH_LOGIN
+                    </div>
+
+                    <div class="text-center pt-2 space-y-2">
+                        <div class="placeholder-image w-16 h-16 mx-auto flex items-center justify-center text-xs font-mono-sketch font-bold">
+                            [LOGO]
+                        </div>
+                        <h2 class="text-lg font-bold font-mono-sketch uppercase">Form Login SPK SAW</h2>
+                        <p class="text-xs text-gray-600">Masukan kredensial untuk mengakses sistem</p>
+                    </div>
+
+                    <!-- ERROR MESSAGE WIREFRAME -->
+                    <div id="login-error-alert" class="hidden p-3 border-2 border-black bg-gray-200 text-xs font-mono-sketch">
+                        <span class="font-bold">[!] ERROR LOGIN:</span>
+                        <span id="login-error-text" class="block mt-1">Username / Password tidak valid!</span>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold font-mono-sketch mb-1">PILIH ROLE SIMULASI:</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="role-select-admin" onclick="selectRoleInput('admin')" class="py-1.5 text-xs lofi-btn lofi-btn-active font-mono-sketch">
+                                    Admin
+                                </button>
+                                <button type="button" id="role-select-mahasiswa" onclick="selectRoleInput('mahasiswa')" class="py-1.5 text-xs lofi-btn font-mono-sketch">
+                                    Mahasiswa
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold font-mono-sketch mb-1">USERNAME:</label>
+                            <input type="text" id="login-username" value="admin" required class="w-full lofi-input p-2 text-xs font-mono-sketch">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold font-mono-sketch mb-1">PASSWORD:</label>
+                            <input type="password" id="login-password" value="password" required class="w-full lofi-input p-2 text-xs font-mono-sketch">
+                        </div>
+
+                        <!-- Hint Test Credentials -->
+                        <div class="p-2 border border-dashed border-gray-600 bg-gray-50 text-[10px] font-mono-sketch space-y-1">
+                            <p class="font-bold">[ PETUNJUK TEST ]</p>
+                            <p>• Pass valid: <code>password</code></p>
+                            <p>• Ketikpass lain untuk tes <b>Pesan Error Login</b>.</p>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 lofi-btn bg-black text-white hover:bg-gray-800 text-xs uppercase font-mono-sketch">
+                            [ MASUK SISTEM ] &rarr;
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: DASHBOARD ADMIN -->
+            <section id="page-admin-dashboard" class="hidden space-y-4">
+                <div class="lofi-box p-4 flex justify-between items-center bg-gray-100">
+                    <div>
+                        <h2 class="text-base font-bold font-mono-sketch uppercase">&gt; DASHBOARD SYSTEM ADMIN</h2>
+                        <p class="text-xs text-gray-600">Ringkasan data sistem pendukung keputusan metode SAW</p>
+                    </div>
+                    <span class="text-xs font-mono-sketch border border-black px-2 py-1 bg-white">STATUS: OK</span>
+                </div>
+
+                <!-- Metrics Wireframe Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="lofi-box p-3">
+                        <span class="text-[10px] font-mono-sketch font-bold uppercase text-gray-500">TOTAL ALTERNATIF</span>
+                        <div class="text-2xl font-bold font-mono-sketch my-1" id="stat-alternatif">4</div>
+                        <span class="text-[10px] text-gray-600 block">[A1, A2, A3, A4]</span>
+                    </div>
+
+                    <div class="lofi-box p-3">
+                        <span class="text-[10px] font-mono-sketch font-bold uppercase text-gray-500">TOTAL KRITERIA</span>
+                        <div class="text-2xl font-bold font-mono-sketch my-1" id="stat-kriteria">5</div>
+                        <span class="text-[10px] text-gray-600 block">[C1 s.d C5]</span>
+                    </div>
+
+                    <div class="lofi-box p-3">
+                        <span class="text-[10px] font-mono-sketch font-bold uppercase text-gray-500">RESPONDEN</span>
+                        <div class="text-2xl font-bold font-mono-sketch my-1" id="stat-responden">2</div>
+                        <span class="text-[10px] text-gray-600 block">[Data Kuesioner]</span>
+                    </div>
+
+                    <div class="lofi-box p-3">
+                        <span class="text-[10px] font-mono-sketch font-bold uppercase text-gray-500">TOTAL BOBOT (W)</span>
+                        <div class="text-2xl font-bold font-mono-sketch my-1">1.00</div>
+                        <span class="text-[10px] text-gray-600 block">[Konsisten 100%]</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Quick Links -->
+                <div class="lofi-box p-4 space-y-3">
+                    <h3 class="text-xs font-bold font-mono-sketch uppercase border-b border-black pb-2">[ MENU CEPAT ADMIN ]</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="switchTab('manage-alternatif')" class="lofi-btn p-3 text-left text-xs font-mono-sketch">
+                            + Kelola Alternatif (A)
+                        </button>
+                        <button onclick="switchTab('manage-kriteria')" class="lofi-btn p-3 text-left text-xs font-mono-sketch">
+                            + Kelola Kriteria (C)
+                        </button>
+                        <button onclick="switchTab('hitung-saw')" class="lofi-btn p-3 text-left text-xs font-mono-sketch">
+                            &gt; Jalankan Hitung SAW
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: KELOLA DATA ALTERNATIF -->
+            <section id="page-manage-alternatif" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lofi-box p-4 bg-gray-100">
+                    <div>
+                        <h2 class="text-base font-bold font-mono-sketch uppercase">&gt; KELOLA DATA ALTERNATIF (A)</h2>
+                        <p class="text-xs text-gray-600">Daftar e-wallet yang menjadi objek evaluasi</p>
+                    </div>
+                    <button onclick="openModalAlternatif()" class="lofi-btn px-3 py-1.5 text-xs font-mono-sketch self-start">
+                        + Tambah Alternatif
+                    </button>
+                </div>
+
+                <!-- Table Wireframe -->
+                <div class="lofi-box overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-200 border-b-2 border-black font-mono-sketch uppercase">
+                                <tr>
+                                    <th class="p-3 border-r border-black">Kode</th>
+                                    <th class="p-3 border-r border-black">Nama E-Wallet</th>
+                                    <th class="p-3 border-r border-black">Deskripsi / Provider</th>
+                                    <th class="p-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-alternatif-body" class="divide-y divide-black font-mono-sketch">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: KELOLA KRITERIA & BOBOT -->
+            <section id="page-manage-kriteria" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lofi-box p-4 bg-gray-100">
+                    <div>
+                        <h2 class="text-base font-bold font-mono-sketch uppercase">&gt; KELOLA KRITERIA & BOBOT (C)</h2>
+                        <p class="text-xs text-gray-600">Atribut Benefit / Cost dan Bobot Preferensi ($w_j$)</p>
+                    </div>
+                    <div class="text-xs font-mono-sketch border border-black p-1.5 bg-white">
+                        Total Bobot: <span id="total-bobot-indicator" class="font-bold">1.00</span>
+                    </div>
+                </div>
+
+                <div class="lofi-box overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-200 border-b-2 border-black font-mono-sketch uppercase">
+                                <tr>
+                                    <th class="p-3 border-r border-black">Kode</th>
+                                    <th class="p-3 border-r border-black">Nama Kriteria</th>
+                                    <th class="p-3 border-r border-black">Atribut</th>
+                                    <th class="p-3 border-r border-black">Bobot ($w_j$)</th>
+                                    <th class="p-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-kriteria-body" class="divide-y divide-black font-mono-sketch">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Formulas Legend -->
+                <div class="lofi-box-dashed p-3 text-xs font-mono-sketch space-y-1">
+                    <p class="font-bold">[ RUMUS NORMALISASI SAW ]</p>
+                    <p>• Benefit: <code>r_ij = x_ij / max(x_ij)</code> (Nilai makin tinggi makin baik)</p>
+                    <p>• Cost: <code>r_ij = min(x_ij) / x_ij</code> (Nilai makin rendah makin baik)</p>
+                </div>
+            </section>
+
+            <!-- SCREEN 5: DATA PENILAIAN RESPONDEN -->
+            <section id="page-manage-penilaian" class="hidden space-y-4">
+                <div class="lofi-box p-4 bg-gray-100">
+                    <h2 class="text-base font-bold font-mono-sketch uppercase">&gt; DATA PENILAIAN RESPONDEN</h2>
+                    <p class="text-xs text-gray-600">Rekap data kuesioner mahasiswa yang telah masuk</p>
+                </div>
+
+                <div class="lofi-box overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-200 border-b-2 border-black font-mono-sketch uppercase">
+                                <tr>
+                                    <th class="p-3 border-r border-black">Responden / NPM</th>
+                                    <th class="p-3 border-r border-black">Prodi</th>
+                                    <th class="p-3 border-r border-black">E-Wallet</th>
+                                    <th class="p-3 border-r border-black">C1</th>
+                                    <th class="p-3 border-r border-black">C2</th>
+                                    <th class="p-3 border-r border-black">C3</th>
+                                    <th class="p-3 border-r border-black">C4</th>
+                                    <th class="p-3">C5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-penilaian-body" class="divide-y divide-black font-mono-sketch">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 6: FORM KUESIONER MAHASISWA -->
+            <section id="page-kuesioner-mahasiswa" class="hidden space-y-4">
+                <div class="lofi-box p-6 space-y-6">
+                    <div class="border-b-2 border-black pb-3">
+                        <span class="text-xs font-mono-sketch border border-black px-2 py-0.5 bg-gray-200 font-bold uppercase">
+                            [ FORM KUESIONER RESPONDEN ]
+                        </span>
+                        <h2 class="text-lg font-bold font-mono-sketch uppercase mt-2">Penilaian E-Wallet Mahasiswa</h2>
+                        <p class="text-xs text-gray-600">Skala Likert: 1 (Sangat Buruk) s.d 5 (Sangat Baik)</p>
+                    </div>
+
+                    <form id="kuesioner-form" onsubmit="handleKuesionerSubmit(event)" class="space-y-6">
+                        <!-- Data Diri Form -->
+                        <div class="lofi-box-dashed p-4 space-y-3 font-mono-sketch">
+                            <h3 class="text-xs font-bold uppercase border-b border-gray-400 pb-1">[ DATA RESPONDEN ]</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">NAMA:</label>
+                                    <input type="text" id="resp-nama" value="Budi Santoso" required class="w-full lofi-input p-1.5 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">NPM:</label>
+                                    <input type="text" id="resp-npm" value="21312001" required class="w-full lofi-input p-1.5 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">PRODI:</label>
+                                    <input type="text" id="resp-prodi" value="Informatika" required class="w-full lofi-input p-1.5 text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Questionnaire Matrix -->
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-bold font-mono-sketch uppercase border-b-2 border-black pb-1">[ ISIAN SKOR PENILAIAN PER E-WALLET ]</h3>
+                            <div id="kuesioner-alternatif-container" class="space-y-4">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="lofi-btn px-6 py-2 text-xs bg-black text-white hover:bg-gray-800 uppercase font-mono-sketch">
+                                [ KIRIM JAWABAN KUESIONER ] &rarr;
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SCREEN 7: PERHITUNGAN SAW & LAPORAN -->
+            <section id="page-hitung-saw" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lofi-box p-4 bg-gray-100">
+                    <div>
+                        <h2 class="text-base font-bold font-mono-sketch uppercase">&gt; PERHITUNGAN & PERANKINGAN SAW</h2>
+                        <p class="text-xs text-gray-600">Proses matematis pembentukan Matriks X, Matriks R, dan Nilai V</p>
+                    </div>
+                    <div class="flex items-center space-x-2 no-print">
+                        <button onclick="calculateSAW()" class="lofi-btn px-3 py-1.5 text-xs font-mono-sketch">
+                            [ Hitung Ulang ]
+                        </button>
+                        <button onclick="window.print()" class="lofi-btn px-3 py-1.5 text-xs font-mono-sketch bg-black text-white">
+                            [ Cetak Laporan ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Print Header info -->
+                <div class="hidden print-only mb-4 border-b-2 border-black pb-2">
+                    <h1 class="text-lg font-bold font-mono-sketch">LAPORAN REKOMENDASI SPK E-WALLET (METODE SAW)</h1>
+                    <p class="text-xs font-mono-sketch">Tanggal Cetak: <span id="print-date"></span></p>
+                </div>
+
+                <!-- STEP 1: MATRIKS KEPUTUSAN (X) -->
+                <div class="lofi-box p-4 space-y-2">
+                    <h3 class="text-xs font-bold font-mono-sketch uppercase border-b border-black pb-1">
+                        1. MATRIKS KEPUTUSAN (X)
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono-sketch">
+                            <thead class="bg-gray-100 border-b border-black uppercase">
+                                <tr>
+                                    <th class="p-2 border-r border-black">Alternatif</th>
+                                    <th class="p-2 border-r border-black">C1 (Cost)</th>
+                                    <th class="p-2 border-r border-black">C2 (Benefit)</th>
+                                    <th class="p-2 border-r border-black">C3 (Benefit)</th>
+                                    <th class="p-2 border-r border-black">C4 (Benefit)</th>
+                                    <th class="p-2">C5 (Benefit)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-matriks-x" class="divide-y divide-gray-300">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 2: MATRIKS NORMALISASI (R) -->
+                <div class="lofi-box p-4 space-y-2">
+                    <h3 class="text-xs font-bold font-mono-sketch uppercase border-b border-black pb-1">
+                        2. MATRIKS NORMALISASI (R)
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono-sketch">
+                            <thead class="bg-gray-100 border-b border-black uppercase">
+                                <tr>
+                                    <th class="p-2 border-r border-black">Alternatif</th>
+                                    <th class="p-2 border-r border-black">r1</th>
+                                    <th class="p-2 border-r border-black">r2</th>
+                                    <th class="p-2 border-r border-black">r3</th>
+                                    <th class="p-2 border-r border-black">r4</th>
+                                    <th class="p-2">r5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-matriks-r" class="divide-y divide-gray-300">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 3: HASIL PREFERENSI (V) & REKOMENDASI -->
+                <div class="lofi-box p-4 space-y-3">
+                    <h3 class="text-xs font-bold font-mono-sketch uppercase border-b-2 border-black pb-1">
+                        3. HASIL PERANKINGAN AKHIR ($V_i$)
+                    </h3>
+
+                    <div id="top-recommendation-box" class="p-3 lofi-box-dashed bg-gray-50 flex items-center gap-3">
+                        <div class="w-8 h-8 border-2 border-black flex items-center justify-center font-bold text-xs font-mono-sketch bg-white">
+                            #1
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase font-mono-sketch text-gray-600">[ REKOMENDASI E-WALLET TERBAIK ]</span>
+                            <h4 id="top-wallet-name" class="text-sm font-bold font-mono-sketch">DANA (Nilai V = 0.9450)</h4>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono-sketch">
+                            <thead class="bg-gray-200 border-b-2 border-black uppercase">
+                                <tr>
+                                    <th class="p-2 border-r border-black">Rank</th>
+                                    <th class="p-2 border-r border-black">Kode</th>
+                                    <th class="p-2 border-r border-black">Nama E-Wallet</th>
+                                    <th class="p-2 border-r border-black">Nilai Preferensi ($V_i$)</th>
+                                    <th class="p-2">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-perankingan-body" class="divide-y divide-black">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL WIREFRAME: EDIT/ADD ALTERNATIF -->
+    <div id="modal-alternatif" class="hidden fixed inset-0 bg-black/50 backdrop-blur-none z-50 flex items-center justify-center p-4">
+        <div class="lofi-box max-w-md w-full p-6 space-y-4 bg-white relative">
+            <div class="flex items-center justify-between border-b-2 border-black pb-2">
+                <h3 id="modal-alternatif-title" class="text-xs font-bold font-mono-sketch uppercase">[ MODAL: TAMBAH ALTERNATIF ]</h3>
+                <button onclick="closeModalAlternatif()" class="font-mono-sketch font-bold text-sm hover:underline">[ X ]</button>
+            </div>
+            <form id="form-modal-alternatif" onsubmit="saveAlternatif(event)" class="space-y-3 text-xs font-mono-sketch">
+                <input type="hidden" id="alt-id-input">
+                <div>
+                    <label class="block font-bold mb-1">KODE ALTERNATIF:</label>
+                    <input type="text" id="alt-kode-input" required placeholder="e.g. A5" class="w-full lofi-input p-2">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">NAMA E-WALLET:</label>
+                    <input type="text" id="alt-nama-input" required placeholder="e.g. LinkAja" class="w-full lofi-input p-2">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">DESKRIPSI / PROVIDER:</label>
+                    <input type="text" id="alt-desc-input" required placeholder="e.g. PT Fintek" class="w-full lofi-input p-2">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModalAlternatif()" class="lofi-btn px-3 py-1.5">Batal</button>
+                    <button type="submit" class="lofi-btn px-4 py-1.5 bg-black text-white">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT STATE & LOGIC -->
+    <script>
+        let currentUser = null;
+        let activeFormRole = 'admin';
+
+        let dataAlternatif = [
+            { id: 1, kode: 'A1', nama: 'DANA', desc: 'PT Espay Debit Indonesia Koe' },
+            { id: 2, kode: 'A2', nama: 'OVO', desc: 'PT Visionet Internasional' },
+            { id: 3, kode: 'A3', nama: 'GoPay', desc: 'PT Dompet Anak Bangsa' },
+            { id: 4, kode: 'A4', nama: 'ShopeePay', desc: 'PT AirPay International Indonesia' }
+        ];
+
+        let dataKriteria = [
+            { id: 1, kode: 'C1', nama: 'Biaya Transaksi / TopUp', atribut: 'cost', bobot: 0.15 },
+            { id: 2, kode: 'C2', nama: 'Tingkat Keamanan & Privasi', atribut: 'benefit', bobot: 0.25 },
+            { id: 3, kode: 'C3', nama: 'Kemudahan Antarmuka (UI/UX)', atribut: 'benefit', bobot: 0.20 },
+            { id: 4, kode: 'C4', nama: 'Promosi, Cashback & Diskon', atribut: 'benefit', bobot: 0.20 },
+            { id: 5, kode: 'C5', nama: 'Kelengkapan Fitur & Merchant', atribut: 'benefit', bobot: 0.20 }
+        ];
+
+        let dataPenilaianResponden = [
+            { id: 1, nama: 'Rizky Febrian', npm: '20311002', prodi: 'Informatika', altId: 1, scores: [2, 5, 4, 5, 4] },
+            { id: 2, nama: 'Rizky Febrian', npm: '20311002', prodi: 'Informatika', altId: 2, scores: [3, 4, 4, 4, 5] },
+            { id: 3, nama: 'Rizky Febrian', npm: '20311002', prodi: 'Informatika', altId: 3, scores: [2, 4, 5, 4, 5] },
+            { id: 4, nama: 'Rizky Febrian', npm: '20311002', prodi: 'Informatika', altId: 4, scores: [4, 4, 3, 5, 4] },
+            { id: 5, nama: 'Siti Aminah', npm: '20311045', prodi: 'Sistem Informasi', altId: 1, scores: [1, 5, 5, 4, 4] },
+            { id: 6, nama: 'Siti Aminah', npm: '20311045', prodi: 'Sistem Informasi', altId: 2, scores: [2, 4, 4, 3, 4] },
+            { id: 7, nama: 'Siti Aminah', npm: '20311045', prodi: 'Sistem Informasi', altId: 3, scores: [3, 5, 4, 3, 4] },
+            { id: 8, nama: 'Siti Aminah', npm: '20311045', prodi: 'Sistem Informasi', altId: 4, scores: [3, 4, 4, 5, 4] }
+        ];
+
+        window.onload = function() {
+            document.getElementById('print-date').innerText = new Date().toLocaleDateString('id-ID');
+            renderAlternatifTable();
+            renderKriteriaTable();
+            renderPenilaianTable();
+            renderKuesionerForm();
+        };
+
+        function selectRoleInput(role) {
+            activeFormRole = role;
+            const adminBtn = document.getElementById('role-select-admin');
+            const mhsBtn = document.getElementById('role-select-mahasiswa');
+            const usernameInput = document.getElementById('login-username');
+
+            if (role === 'admin') {
+                adminBtn.className = "py-1.5 text-xs lofi-btn lofi-btn-active font-mono-sketch";
+                mhsBtn.className = "py-1.5 text-xs lofi-btn font-mono-sketch";
+                usernameInput.value = 'admin';
+            } else {
+                mhsBtn.className = "py-1.5 text-xs lofi-btn lofi-btn-active font-mono-sketch";
+                adminBtn.className = "py-1.5 text-xs lofi-btn font-mono-sketch";
+                usernameInput.value = 'mahasiswa';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const uname = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value.trim();
+            const alertBox = document.getElementById('login-error-alert');
+
+            if (pass !== 'password') {
+                alertBox.classList.remove('hidden');
+                document.getElementById('login-error-text').innerText = 'Password salah! (Gunakan hint: password)';
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+            currentUser = { username: uname, role: activeFormRole };
+
+            document.getElementById('page-login').classList.add('hidden');
+            document.getElementById('app-sidebar').classList.remove('hidden');
+            document.getElementById('app-sidebar').classList.add('flex');
+            document.getElementById('logged-user-info').classList.remove('hidden');
+            document.getElementById('logged-user-info').classList.add('flex');
+            document.getElementById('logout-btn').classList.remove('hidden');
+
+            document.getElementById('current-user-name').innerText = uname;
+            document.getElementById('current-user-role').innerText = activeFormRole.toUpperCase();
+
+            if (activeFormRole === 'admin') {
+                document.getElementById('nav-admin-group').classList.remove('hidden');
+                document.getElementById('nav-mahasiswa-group').classList.add('hidden');
+                document.getElementById('sidebar-role-title').innerText = '> PANEL ADMIN';
+                switchTab('admin-dashboard');
+            } else {
+                document.getElementById('nav-admin-group').classList.add('hidden');
+                document.getElementById('nav-mahasiswa-group').classList.remove('hidden');
+                document.getElementById('sidebar-role-title').innerText = '> PANEL MAHASISWA';
+                switchTab('kuesioner-mahasiswa');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('page-login').classList.remove('hidden');
+            document.getElementById('app-sidebar').classList.add('hidden');
+            document.getElementById('app-sidebar').classList.remove('flex');
+            document.getElementById('logged-user-info').classList.add('hidden');
+            document.getElementById('logged-user-info').classList.remove('flex');
+            document.getElementById('logout-btn').classList.add('hidden');
+
+            const pages = ['admin-dashboard', 'manage-alternatif', 'manage-kriteria', 'manage-penilaian', 'kuesioner-mahasiswa', 'hitung-saw'];
+            pages.forEach(p => document.getElementById(`page-${p}`).classList.add('hidden'));
+        }
+
+        function switchTab(tabId) {
+            const pages = ['admin-dashboard', 'manage-alternatif', 'manage-kriteria', 'manage-penilaian', 'kuesioner-mahasiswa', 'hitung-saw'];
+            pages.forEach(p => document.getElementById(`page-${p}`).classList.add('hidden'));
+
+            const activePage = document.getElementById(`page-${tabId}`);
+            if (activePage) activePage.classList.remove('hidden');
+
+            const navButtons = document.querySelectorAll('nav button');
+            navButtons.forEach(btn => {
+                btn.classList.remove('lofi-btn-active');
+            });
+
+            const currentActiveBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (currentActiveBtn) currentActiveBtn.classList.add('lofi-btn-active');
+
+            if (tabId === 'hitung-saw') {
+                calculateSAW();
+            }
+        }
+
+        function renderAlternatifTable() {
+            const tbody = document.getElementById('table-alternatif-body');
+            tbody.innerHTML = dataAlternatif.map(alt => `
+                <tr class="hover:bg-gray-100">
+                    <td class="p-3 border-r border-black font-bold">${alt.kode}</td>
+                    <td class="p-3 border-r border-black font-bold">${alt.nama}</td>
+                    <td class="p-3 border-r border-black text-gray-600">${alt.desc}</td>
+                    <td class="p-3 text-center space-x-2">
+                        <button onclick="editAlternatif(${alt.id})" class="underline hover:font-bold">[Edit]</button>
+                        <button onclick="deleteAlternatif(${alt.id})" class="underline hover:font-bold">[Hapus]</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('stat-alternatif').innerText = dataAlternatif.length;
+        }
+
+        function renderKriteriaTable() {
+            const tbody = document.getElementById('table-kriteria-body');
+            let totalBobot = 0;
+            tbody.innerHTML = dataKriteria.map(k => {
+                totalBobot += k.bobot;
+                return `
+                    <tr class="hover:bg-gray-100">
+                        <td class="p-3 border-r border-black font-bold">${k.kode}</td>
+                        <td class="p-3 border-r border-black">${k.nama}</td>
+                        <td class="p-3 border-r border-black uppercase font-bold text-[10px]">${k.atribut}</td>
+                        <td class="p-3 border-r border-black font-bold">${k.bobot.toFixed(2)}</td>
+                        <td class="p-3 text-center">
+                            <button onclick="toggleBobotEdit(${k.id})" class="underline hover:font-bold">[Ubah Bobot]</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('total-bobot-indicator').innerText = totalBobot.toFixed(2);
+            document.getElementById('stat-kriteria').innerText = dataKriteria.length;
+        }
+
+        function renderPenilaianTable() {
+            const tbody = document.getElementById('table-penilaian-body');
+            tbody.innerHTML = dataPenilaianResponden.map(p => {
+                const alt = dataAlternatif.find(a => a.id === p.altId) || { nama: 'E-Wallet' };
+                return `
+                    <tr class="hover:bg-gray-100">
+                        <td class="p-3 border-r border-black">
+                            <div class="font-bold">${p.nama}</div>
+                            <div class="text-[10px] text-gray-500">${p.npm}</div>
+                        </td>
+                        <td class="p-3 border-r border-black">${p.prodi}</td>
+                        <td class="p-3 border-r border-black font-bold">${alt.nama}</td>
+                        ${p.scores.map(s => `<td class="p-3 border-r border-black text-center font-bold">${s}</td>`).join('')}
+                    </tr>
+                `;
+            }).join('');
+            const uniqueResp = new Set(dataPenilaianResponden.map(p => p.npm)).size;
+            document.getElementById('stat-responden').innerText = uniqueResp;
+        }
+
+        function renderKuesionerForm() {
+            const container = document.getElementById('kuesioner-alternatif-container');
+            container.innerHTML = dataAlternatif.map((alt, idx) => `
+                <div class="lofi-box p-3 font-mono-sketch space-y-2">
+                    <h4 class="font-bold text-xs uppercase border-b border-black pb-1">
+                        E-Wallet [${idx + 1}]: ${alt.nama} (${alt.kode})
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1">
+                        ${dataKriteria.map((k, kIdx) => `
+                            <div>
+                                <label class="block text-[10px] text-gray-700 font-bold mb-1 truncate" title="${k.nama}">
+                                    ${k.kode}: ${k.nama}
+                                </label>
+                                <select id="score-${alt.id}-${kIdx}" required class="w-full lofi-input p-1 text-xs">
+                                    <option value="5">5 - Sangat Baik</option>
+                                    <option value="4" selected>4 - Baik</option>
+                                    <option value="3">3 - Cukup</option>
+                                    <option value="2">2 - Buruk</option>
+                                    <option value="1">1 - Sangat Buruk</option>
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModalAlternatif() {
+            document.getElementById('form-modal-alternatif').reset();
+            document.getElementById('alt-id-input').value = '';
+            document.getElementById('modal-alternatif-title').innerText = '[ MODAL: TAMBAH ALTERNATIF ]';
+            document.getElementById('modal-alternatif').classList.remove('hidden');
+        }
+
+        function closeModalAlternatif() {
+            document.getElementById('modal-alternatif').classList.add('hidden');
+        }
+
+        function saveAlternatif(e) {
+            e.preventDefault();
+            const id = document.getElementById('alt-id-input').value;
+            const kode = document.getElementById('alt-kode-input').value.toUpperCase();
+            const nama = document.getElementById('alt-nama-input').value;
+            const desc = document.getElementById('alt-desc-input').value;
+
+            if (id) {
+                const item = dataAlternatif.find(a => a.id == id);
+                if (item) { item.kode = kode; item.nama = nama; item.desc = desc; }
+            } else {
+                const newId = dataAlternatif.length ? Math.max(...dataAlternatif.map(a => a.id)) + 1 : 1;
+                dataAlternatif.push({ id: newId, kode, nama, desc });
+            }
+
+            closeModalAlternatif();
+            renderAlternatifTable();
+            renderKuesionerForm();
+        }
+
+        function editAlternatif(id) {
+            const item = dataAlternatif.find(a => a.id === id);
+            if (!item) return;
+            document.getElementById('alt-id-input').value = item.id;
+            document.getElementById('alt-kode-input').value = item.kode;
+            document.getElementById('alt-nama-input').value = item.nama;
+            document.getElementById('alt-desc-input').value = item.desc;
+            document.getElementById('modal-alternatif-title').innerText = '[ MODAL: EDIT ALTERNATIF ]';
+            document.getElementById('modal-alternatif').classList.remove('hidden');
+        }
+
+        function deleteAlternatif(id) {
+            dataAlternatif = dataAlternatif.filter(a => a.id !== id);
+            renderAlternatifTable();
+            renderKuesionerForm();
+        }
+
+        function toggleBobotEdit(id) {
+            const k = dataKriteria.find(item => item.id === id);
+            if (!k) return;
+            const newBobot = prompt(`Masukkan bobot baru untuk ${k.kode} (${k.nama}):`, k.bobot);
+            if (newBobot !== null && !isNaN(newBobot)) {
+                k.bobot = parseFloat(newBobot);
+                renderKriteriaTable();
+            }
+        }
+
+        function handleKuesionerSubmit(e) {
+            e.preventDefault();
+            const nama = document.getElementById('resp-nama').value;
+            const npm = document.getElementById('resp-npm').value;
+            const prodi = document.getElementById('resp-prodi').value;
+
+            dataAlternatif.forEach(alt => {
+                const scores = [];
+                dataKriteria.forEach((k, kIdx) => {
+                    const scoreVal = parseInt(document.getElementById(`score-${alt.id}-${kIdx}`).value);
+                    scores.push(scoreVal);
+                });
+
+                dataPenilaianResponden.push({
+                    id: dataPenilaianResponden.length + 1,
+                    nama, npm, prodi, altId: alt.id, scores
+                });
+            });
+
+            alert('[OK] Data Kuesioner Responden Berhasil Disimpan!');
+            renderPenilaianTable();
+            switchTab('hitung-saw');
+        }
+
+        function calculateSAW() {
+            if (dataAlternatif.length === 0 || dataKriteria.length === 0) return;
+
+            // 1. Matriks X
+            const matrixX = dataAlternatif.map(alt => {
+                const altScores = dataPenilaianResponden.filter(p => p.altId === alt.id);
+                const avgScores = dataKriteria.map((_, kIdx) => {
+                    if (altScores.length === 0) return 3.0;
+                    const total = altScores.reduce((sum, item) => sum + item.scores[kIdx], 0);
+                    return parseFloat((total / altScores.length).toFixed(2));
+                });
+                return { alt, scores: avgScores };
+            });
+
+            document.getElementById('table-matriks-x').innerHTML = matrixX.map(row => `
+                <tr>
+                    <td class="p-2 border-r border-black font-bold">${row.alt.kode} (${row.alt.nama})</td>
+                    ${row.scores.map(s => `<td class="p-2 border-r border-black font-bold">${s}</td>`).join('')}
+                </tr>
+            `).join('');
+
+            // 2. Matriks R
+            const matrixR = matrixX.map(row => {
+                const rScores = row.scores.map((score, kIdx) => {
+                    const crit = dataKriteria[kIdx];
+                    const colScores = matrixX.map(m => m.scores[kIdx]);
+                    const maxVal = Math.max(...colScores);
+                    const minVal = Math.min(...colScores);
+
+                    let r = (crit.atribut === 'benefit') 
+                        ? (maxVal > 0 ? score / maxVal : 0)
+                        : (score > 0 ? minVal / score : 0);
+                    return parseFloat(r.toFixed(4));
+                });
+                return { alt: row.alt, rScores };
+            });
+
+            document.getElementById('table-matriks-r').innerHTML = matrixR.map(row => `
+                <tr>
+                    <td class="p-2 border-r border-black font-bold">${row.alt.kode} (${row.alt.nama})</td>
+                    ${row.rScores.map(r => `<td class="p-2 border-r border-black font-bold">${r}</td>`).join('')}
+                </tr>
+            `).join('');
+
+            // 3. Perankingan V
+            const rankingResult = matrixR.map(row => {
+                const v = row.rScores.reduce((sum, rVal, kIdx) => sum + (rVal * dataKriteria[kIdx].bobot), 0);
+                return { alt: row.alt, preferenceValue: parseFloat(v.toFixed(4)) };
+            });
+
+            rankingResult.sort((a, b) => b.preferenceValue - a.preferenceValue);
+
+            document.getElementById('table-perankingan-body').innerHTML = rankingResult.map((item, index) => {
+                const rank = index + 1;
+                const isWinner = rank === 1;
+                return `
+                    <tr class="${isWinner ? 'bg-gray-200 font-bold' : ''}">
+                        <td class="p-2 border-r border-black font-bold">#${rank}</td>
+                        <td class="p-2 border-r border-black font-bold">${item.alt.kode}</td>
+                        <td class="p-2 border-r border-black font-bold">${item.alt.nama}</td>
+                        <td class="p-2 border-r border-black font-bold">${item.preferenceValue.toFixed(4)}</td>
+                        <td class="p-2 font-bold">${isWinner ? '[ REKOMENDASI TERBAIK ]' : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            if (rankingResult.length > 0) {
+                const topWinner = rankingResult[0];
+                document.getElementById('top-wallet-name').innerText = `${topWinner.alt.nama} (Nilai V = ${topWinner.preferenceValue.toFixed(4)})`;
+            }
+        }
+    </script>
+</body>
+</html>
