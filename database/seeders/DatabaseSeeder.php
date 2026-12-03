@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Alternatif;
 use App\Models\Kriteria;
+use App\Models\Responden;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -27,6 +28,26 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        // 1b. Buat akun dummy mahasiswa untuk keperluan pengujian / login cepat
+        $dummyMahasiswa = User::updateOrCreate(
+            ['username' => 'mahasiswa1'],
+            [
+                'nama' => 'Mahasiswa Dummy',
+                'password' => Hash::make('password123'),
+                'role' => 'mahasiswa',
+            ]
+        );
+
+        Responden::updateOrCreate(
+            ['id_user' => $dummyMahasiswa->id_user],
+            [
+                'nama_responden' => 'Mahasiswa Dummy',
+                'npm' => '2202010001',
+                'program_studi' => 'Sistem Informasi',
+                'fakultas' => 'Teknik',
+            ]
+        );
 
         // 2. Isi data awal 4 alternatif e-wallet
         $alternatif = [

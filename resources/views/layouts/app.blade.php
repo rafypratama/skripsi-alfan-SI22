@@ -116,6 +116,9 @@
                                 <a class="nav-link {{ request()->is('admin/kriteria*') ? 'active' : '' }}" href="{{ url('/admin/kriteria') }}">
                                     Kriteria &amp; Bobot
                                 </a>
+                                <a class="nav-link {{ request()->is('admin/mahasiswa*') ? 'active' : '' }}" href="{{ url('/admin/mahasiswa') }}">
+                                    Data Mahasiswa
+                                </a>
                                 <a class="nav-link {{ request()->is('admin/penilaian*') ? 'active' : '' }}" href="{{ url('/admin/penilaian') }}">
                                     Data Penilaian
                                 </a>

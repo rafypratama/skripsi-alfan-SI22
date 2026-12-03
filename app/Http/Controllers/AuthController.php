@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Responden;
+use App\Http\Requests\StoreMahasiswaRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -53,48 +51,9 @@ class AuthController extends Controller
     }
 
     // Memproses pendaftaran mahasiswa baru (menyimpan ke tabel users dan responden)
-    public function daftar(Request $request)
+    public function daftar(StoreMahasiswaRequest $request)
     {
-        // Validasi semua data pendaftaran mahasiswa
-        $request->validate([
-            'nama' => 'required|string|max:100',
-            'npm' => 'required|string|max:20',
-            'program_studi' => 'required|string|max:50',
-            'fakultas' => 'required|string|max:50',
-            'username' => 'required|string|max:50|unique:users,username',
-            'password' => 'required|string|min:6|confirmed',
-        ], [
-            'nama.required' => 'Nama lengkap wajib diisi.',
-            'npm.required' => 'NPM wajib diisi.',
-            'program_studi.required' => 'Program studi wajib diisi.',
-            'fakultas.required' => 'Fakultas wajib diisi.',
-            'username.required' => 'Username wajib diisi.',
-            'username.unique' => 'Username sudah digunakan.',
-            'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal 6 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak cocok.',
-        ]);
-
-        // Gunakan transaksi database agar data users dan responden tersimpan bersamaan
-        DB::transaction(function () use ($request) {
-            // Simpan akun login ke tabel users dengan role mahasiswa
-            $user = User::create([
-                'nama' => $request->nama,
-                'username' => $request->username,
-                'password' => Hash::make($request->password),
-                'role' => 'mahasiswa',
-            ]);
-
-            // Simpan biodata mahasiswa ke tabel responden (tgl_isi masih null karena belum isi kuesioner)
-            Responden::create([
-                'id_user' => $user->id_user,
-                'nama_responden' => $request->nama,
-                'npm' => $request->npm,
-                'program_studi' => $request->program_studi,
-                'fakultas' => $request->fakultas,
-                'tgl_isi' => null,
-            ]);
-        });
+        User::buatAkunMahasiswa($request->validated());
 
         // Setelah berhasil daftar, arahkan ke halaman login
         return redirect('/login')->with('success', 'Pendaftaran berhasil. Silakan login.');

@@ -62,4 +62,34 @@ class AuthFase1Test extends TestCase
         $this->get('/kuesioner')->assertStatus(200);
         $this->get('/admin')->assertStatus(403);
     }
+
+    public function test_admin_bisa_mendaftarkan_akun_mahasiswa_baru(): void
+    {
+        $admin = \App\Models\User::where('role', 'admin')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin/mahasiswa/create')
+            ->assertStatus(200)
+            ->assertSee('Daftarkan Akun Mahasiswa');
+
+        $response = $this->actingAs($admin)->post('/admin/mahasiswa', [
+            'nama' => 'Siti Aminah',
+            'npm' => '2202010099',
+            'program_studi' => 'Sistem Informasi',
+            'fakultas' => 'Teknik',
+            'username' => 'siti_admin_test',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ]);
+
+        $response->assertRedirect('/admin/mahasiswa');
+        $this->assertDatabaseHas('users', [
+            'username' => 'siti_admin_test',
+            'role' => 'mahasiswa',
+        ]);
+        $this->assertDatabaseHas('responden', [
+            'npm' => '2202010099',
+            'nama_responden' => 'Siti Aminah',
+        ]);
+    }
 }

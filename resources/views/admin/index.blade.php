@@ -48,13 +48,16 @@
 <div class="app-card p-3">
     <h6 class="fw-bold mb-3 pb-2 border-bottom">Menu Cepat</h6>
     <div class="row g-2">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <a href="{{ url('/admin/alternatif') }}" class="btn btn-outline-primary w-100 text-start">Kelola Alternatif</a>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <a href="{{ url('/admin/kriteria') }}" class="btn btn-outline-primary w-100 text-start">Kelola Kriteria &amp; Bobot</a>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
+            <a href="{{ url('/admin/mahasiswa/create') }}" class="btn btn-outline-primary w-100 text-start">Daftarkan Mahasiswa</a>
+        </div>
+        <div class="col-md-3">
             <a href="{{ url('/hasil') }}" class="btn btn-outline-primary w-100 text-start">Hitung &amp; Hasil SAW</a>
         </div>
     </div>

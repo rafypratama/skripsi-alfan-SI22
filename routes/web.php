@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HasilController;
 use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\KuesionerController;
+use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PenilaianController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/kriteria', KriteriaController::class)
         ->parameters(['kriteria' => 'kriteria'])
         ->except(['show']);
+
+    // Daftar & pendaftaran akun mahasiswa baru oleh admin
+    Route::get('/admin/mahasiswa', [MahasiswaController::class, 'index']);
+    Route::get('/admin/mahasiswa/create', [MahasiswaController::class, 'create']);
+    Route::post('/admin/mahasiswa', [MahasiswaController::class, 'store']);
 
     // Kelola data penilaian responden (daftar, lihat/ubah, hapus)
     Route::get('/admin/penilaian', [PenilaianController::class, 'index']);
